@@ -222,6 +222,7 @@ contract CreateX_DeployCreate2AndInit_5Args_Public_Test is BaseTest {
                 }(salt, cachedInitCode, abi.encodeCall(ERC20MockPayable.mint, (arg3, arg4)), values, arg3);
                 vm.stopPrank();
                 vm.assume(originalDeployer != newContractOriginalDeployer);
+
                 // The newly created contract on chain `chainId` must be the same as the previously created contract
                 // at the `computedAddress` address. As we return to the original snapshot state, we have to recalculate
                 // the address.
@@ -431,8 +432,7 @@ contract CreateX_DeployCreate2AndInit_5Args_Public_Test is BaseTest {
                 assertNotEq(newContractOriginalDeployer.code.length, 0, "3100");
                 assertEq(newContractOriginalDeployer.balance, values.constructorAmount + values.initCallAmount, "3200");
                 assertEq(createXAddr.balance, 0, "3300");
-                // Since everything was returned in the previous call, the balance must be equal to the original
-                // refund amount.
+                // It returns the non-zero balance to the `refundAddress` address.
                 assertEq(arg3.balance, cachedBalance, "3400");
                 assertEq(ERC20MockPayable(newContractOriginalDeployer).name(), arg1, "3500");
                 assertEq(ERC20MockPayable(newContractOriginalDeployer).symbol(), arg2, "3600");
